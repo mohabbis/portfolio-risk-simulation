@@ -1,0 +1,8 @@
+JobID           JobName      State    Elapsed  AllocCPUS     MaxRSS ExitCode 
+------------ ---------- ---------- ---------- ---------- ---------- -------- 
+591191       portfolio+     FAILED   00:00:03          1                 1:0 
+591191.batch      batch     FAILED   00:00:03          1     71320K      1:0 
+591191.exte+     extern  COMPLETED   00:00:03          1                 0:0 
+591223       portfolio+  COMPLETED   00:00:04          1                 0:0 
+591223.batch      batch  COMPLETED   00:00:04          1    101788K      0:0 
+591223.exte+     extern  COMPLETED   00:00:04          1                 0:0 

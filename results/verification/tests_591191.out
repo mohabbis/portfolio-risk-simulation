@@ -1,0 +1,12 @@
+===== SYSTEM =====
+gl3030.arc-ts.umich.edu
+
+Currently Loaded Modules:
+  1) mamba/py3.12
+
+ 
+
+===== ENVIRONMENT =====
+/sw/pkgs/arc/mamba/py3.12/bin/python
+Python 3.12.0
+NumPy: 2.0.1

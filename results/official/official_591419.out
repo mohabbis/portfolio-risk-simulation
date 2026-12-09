@@ -1,0 +1,36 @@
+===== SYSTEM =====
+gl3031.arc-ts.umich.edu
+Model name:          Intel(R) Xeon(R) Gold 6154 CPU @ 3.00GHz
+
+Currently Loaded Modules:
+  1) mamba/py3.12
+
+ 
+
+2974ea85efa53155f4cc4985292ae6acf895b975
+===== ENVIRONMENT =====
+Python 3.12.16
+NumPy: 2.5.5
+===== EXPERIMENT =====
+Monte Carlo Portfolio Risk Simulation
+Run type: official
+Simulations: 100,000
+Random seed: 42
+Portfolios evaluated: 7
+Total portfolio evaluations: 700,000
+SLURM job ID: 591419
+Runtime: 0.077282 seconds
+
+Scientific validation:
+Return tolerance: 0.30 percentage points
+Volatility tolerance: 0.20 percentage points
+All Stocks             Return error: 0.0847 pp | Volatility error: 0.0741 pp | PASS
+Aggressive             Return error: 0.0657 pp | Volatility error: 0.0586 pp | PASS
+Growth                 Return error: 0.0467 pp | Volatility error: 0.0432 pp | PASS
+Balanced               Return error: 0.0369 pp | Volatility error: 0.0354 pp | PASS
+Conservative           Return error: 0.0088 pp | Volatility error: 0.0131 pp | PASS
+Capital Preservation   Return error: 0.0068 pp | Volatility error: 0.0045 pp | PASS
+All Cash               Return error: 0.0000 pp | Volatility error: 0.0000 pp | PASS
+
+Portfolios passing validation: 7/7
+Results saved to: results/portfolio_results.csv

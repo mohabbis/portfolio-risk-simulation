@@ -1,0 +1,10 @@
+Job ID: 591383
+Cluster: greatlakes
+User/Group: muharafi/muharafi
+State: COMPLETED (exit code 0)
+Cores: 1
+CPU Utilized: 00:00:01
+CPU Efficiency: 50.00% of 00:00:02 core-walltime
+Job Wall-clock time: 00:00:02
+Memory Utilized: 88.17 MB
+Memory Efficiency: 17.22% of 512.00 MB (512.00 MB/node)

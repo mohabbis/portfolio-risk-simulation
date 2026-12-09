@@ -1,0 +1,21 @@
+Job ID: 591191
+Cluster: greatlakes
+User/Group: muharafi/muharafi
+State: FAILED (exit code 1)
+Cores: 1
+CPU Utilized: 00:00:01
+CPU Efficiency: 33.33% of 00:00:03 core-walltime
+Job Wall-clock time: 00:00:03
+Memory Utilized: 69.65 MB
+Memory Efficiency: 13.60% of 512.00 MB (512.00 MB/node)
+
+Job ID: 591223
+Cluster: greatlakes
+User/Group: muharafi/muharafi
+State: COMPLETED (exit code 0)
+Cores: 1
+CPU Utilized: 00:00:02
+CPU Efficiency: 50.00% of 00:00:04 core-walltime
+Job Wall-clock time: 00:00:04
+Memory Utilized: 99.40 MB
+Memory Efficiency: 19.41% of 512.00 MB (512.00 MB/node)

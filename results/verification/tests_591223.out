@@ -1,0 +1,35 @@
+===== SYSTEM =====
+gl3031.arc-ts.umich.edu
+
+Currently Loaded Modules:
+  1) mamba/py3.12
+
+ 
+
+===== ENVIRONMENT =====
+/home/muharafi/mamba_envs/portfolio-risk/bin/python
+Python 3.12.16
+NumPy: 2.5.5
+pytest: 9.2.0
+Matplotlib: 3.11.2
+===== CORRECTNESS TESTS =====
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/muharafi/mamba_envs/portfolio-risk/bin/python
+cachedir: .pytest_cache
+rootdir: /home/muharafi/portfolio-risk-simulation
+collecting ... collected 12 items
+
+test_portfolio.py::test_portfolio_allocations PASSED                     [  8%]
+test_portfolio.py::test_market_return_generation PASSED                  [ 16%]
+test_portfolio.py::test_market_return_distributions PASSED               [ 25%]
+test_portfolio.py::test_invalid_simulation_count PASSED                  [ 33%]
+test_portfolio.py::test_weighted_portfolio_returns PASSED                [ 41%]
+test_portfolio.py::test_ending_values PASSED                             [ 50%]
+test_portfolio.py::test_all_stock_portfolio PASSED                       [ 58%]
+test_portfolio.py::test_all_cash_portfolio PASSED                        [ 66%]
+test_portfolio.py::test_invalid_portfolio_weights PASSED                 [ 75%]
+test_portfolio.py::test_risk_metrics PASSED                              [ 83%]
+test_portfolio.py::test_theoretical_calculations PASSED                  [ 91%]
+test_portfolio.py::test_invalid_risk_metric_inputs PASSED                [100%]
+
+============================== 12 passed in 0.25s ==============================
