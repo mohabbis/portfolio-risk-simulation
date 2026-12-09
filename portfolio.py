@@ -1,5 +1,5 @@
-# I used OpenAI GPT-6.2 on December 8, 2026, to help draft the model constants, portfolio allocations, market return generation, weighted returns, and ending value calculations.
-# I verified array dimensions, seed reproducibility, portfolio allocations, simulated distributions, weighted returns, ending values, benchmark portfolios, and invalid weights using manual calculations and 1,000 simulations.
+# I used OpenAI GPT-6.2 on December 8, 2026, to help draft the model constants, portfolio allocations, market return generation, portfolio calculations, risk metrics, and theoretical calculations.
+# I verified reproducibility, portfolio allocations, simulated distributions, weighted returns, ending values, risk metrics, theoretical calculations, benchmark portfolios, and invalid inputs using manual calculations and 1,000 simulations.
 import numpy as np
 
 INITIAL_VALUE = 100_000
@@ -80,3 +80,50 @@ def calculate_ending_values(portfolio_returns, initial_value=INITIAL_VALUE):
     portfolio_returns = np.asarray(portfolio_returns, dtype=float)
 
     return initial_value * (1 + portfolio_returns)
+
+
+def calculate_risk_metrics(portfolio_returns, initial_value=INITIAL_VALUE):
+    """Calculate return, risk, and ending value statistics."""
+    portfolio_returns = np.asarray(portfolio_returns, dtype=float)
+
+    if portfolio_returns.ndim != 1 or portfolio_returns.size == 0:
+        raise ValueError("Portfolio returns must be a nonempty one-dimensional array.")
+
+    if not np.all(np.isfinite(portfolio_returns)):
+        raise ValueError("Portfolio returns must be finite.")
+
+    ending_values = calculate_ending_values(portfolio_returns, initial_value)
+
+    return {
+        "mean_return": float(np.mean(portfolio_returns)),
+        "volatility": float(np.std(portfolio_returns, ddof=0)),
+        "probability_of_loss": float(np.mean(portfolio_returns < 0)),
+        "probability_of_loss_over_10_percent": float(np.mean(portfolio_returns < -0.10)),
+        "mean_ending_value": float(np.mean(ending_values)),
+        "fifth_percentile_value": float(np.percentile(ending_values, 5)),
+        "ninety_fifth_percentile_value": float(np.percentile(ending_values, 95)),
+    }
+
+
+def theoretical_return(weights):
+    """Calculate the theoretical expected return of a portfolio."""
+    stock_weight, bond_weight, cash_weight = weights
+
+    return (
+        stock_weight * STOCK_MEAN
+        + bond_weight * BOND_MEAN
+        + cash_weight * CASH_RETURN
+    )
+
+
+def theoretical_volatility(weights):
+    """Calculate theoretical volatility assuming independent asset returns."""
+    stock_weight, bond_weight, cash_weight = weights
+
+    variance = (
+        (stock_weight * STOCK_VOLATILITY) ** 2
+        + (bond_weight * BOND_VOLATILITY) ** 2
+        + (cash_weight * CASH_VOLATILITY) ** 2
+    )
+
+    return float(np.sqrt(variance))
