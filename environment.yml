@@ -1,0 +1,9 @@
+name: portfolio-risk
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12.16
+  - numpy=2.5.5
+  - pytest=9.2.0
+  - matplotlib-base=3.11.2

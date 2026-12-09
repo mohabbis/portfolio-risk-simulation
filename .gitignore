@@ -3,6 +3,8 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+conda-env/
 .env
 .DS_Store
 .vscode/
+results/local_*.csv
