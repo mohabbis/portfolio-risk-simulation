@@ -1,6 +1,5 @@
-# I used OpenAI GPT-6.2 on December 8, 2026, to help draft the model constants, portfolio allocations, and market return generation.
-# I verified array dimensions, random seed reproducibility, portfolio allocation totals, and simulated return distributions using 1,000 simulations.
-
+# I used OpenAI GPT-6.2 on December 8, 2026, to help draft the model constants, portfolio allocations, market return generation, weighted returns, and ending value calculations.
+# I verified array dimensions, seed reproducibility, portfolio allocations, simulated distributions, weighted returns, ending values, benchmark portfolios, and invalid weights using manual calculations and 1,000 simulations.
 import numpy as np
 
 INITIAL_VALUE = 100_000
@@ -45,3 +44,39 @@ def generate_market_returns(num_simulations, seed=RANDOM_SEED):
     )
 
     return stock_returns, bond_returns
+
+
+def calculate_portfolio_returns(stock_returns, bond_returns, weights):
+    """Calculate weighted portfolio returns for each market outcome."""
+    stock_returns = np.asarray(stock_returns, dtype=float)
+    bond_returns = np.asarray(bond_returns, dtype=float)
+
+    if stock_returns.ndim != 1 or stock_returns.size == 0:
+        raise ValueError("Returns must be nonempty one-dimensional arrays.")
+
+    if stock_returns.shape != bond_returns.shape:
+        raise ValueError("Stock and bond return arrays must have matching shapes.")
+
+    stock_weight, bond_weight, cash_weight = weights
+
+    if any(weight < 0 for weight in weights):
+        raise ValueError("Portfolio weights cannot be negative.")
+
+    if not np.isclose(sum(weights), 1.0, rtol=0.0, atol=1e-9):
+        raise ValueError("Portfolio weights must sum to one.")
+
+    return (
+        stock_weight * stock_returns
+        + bond_weight * bond_returns
+        + cash_weight * CASH_RETURN
+    )
+
+
+def calculate_ending_values(portfolio_returns, initial_value=INITIAL_VALUE):
+    """Calculate ending investment values for each portfolio return."""
+    if not np.isfinite(initial_value) or initial_value <= 0:
+        raise ValueError("Initial investment must be positive and finite.")
+
+    portfolio_returns = np.asarray(portfolio_returns, dtype=float)
+
+    return initial_value * (1 + portfolio_returns)
